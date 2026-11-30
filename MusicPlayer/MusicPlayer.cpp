@@ -1,6 +1,7 @@
 #include "MusicPlayer.h"
 #include <algorithm>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <utility>
 #include "Collection.h"
@@ -58,4 +59,19 @@ bool MusicPlayer::Remove(std::string const& title)
       }
    }
    return false;
+}
+
+size_t MusicPlayer::GetDuration() const
+{
+   size_t duration = 0;
+   for (auto const& media : mPlaylist)
+   {
+      size_t const add = media->GetDuration();
+      if (duration > std::numeric_limits<size_t>::max() - add)
+      {
+         throw std::overflow_error("Duration is too large");
+      }
+      duration += add;
+   }
+   return duration;
 }

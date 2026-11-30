@@ -1,5 +1,6 @@
 #ifndef MUSICPLAYER_H
 #define MUSICPLAYER_H
+#include <cstddef>
 #include <memory>
 #include <string>
 #include <vector>
@@ -40,6 +41,11 @@ public:
    /// Removes the first media with the given title. If there is none in the
    /// playlist, the collections of the playlist are searched (also nested ones).
    bool Remove(std::string const& title);
+
+   /// @brief Returns the duration of the playlist.
+   /// @returns the sum of the durations of all media in seconds.
+   /// @throws std::overflow_error if the sum does not fit into size_t.
+   size_t GetDuration() const;
 
 private:
    std::vector<std::shared_ptr<Media>> mPlaylist;  ///< Media of the playlist (*).
